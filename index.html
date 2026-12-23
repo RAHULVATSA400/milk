@@ -1,0 +1,1320 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Booth Hisaab</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            color: #1e293b;
+            padding: 15px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #0284c7;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        .rate-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .status-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .sync-status {
+            font-size: 12px;
+            background: rgba(0,0,0,0.2);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+        .btn-recovery-top {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+        }
+        .card h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #0369a1;
+        }
+        .past-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .field-group {
+            flex: 1;
+            min-width: 110px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .field-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+        }
+        input, select, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 15px;
+            background: white;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0284c7;
+        }
+        .flex-1 {
+            flex: 1;
+            min-width: 105px;
+        }
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:active {
+            opacity: 0.85;
+        }
+        .btn-green {
+            background: #16a34a;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: #064e3b;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            flex: 1;
+        }
+        .btn-pdf {
+            background: #dc2626;
+            color: white;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            flex: 1;
+        }
+        .btn-red {
+            background: #ef4444;
+            padding: 4px 9px;
+            font-size: 11px;
+            border-radius: 5px;
+        }
+        .btn-red-dark {
+            background: #b91c1c;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+        .btn-history-sm {
+            background: #475569;
+            padding: 3px 8px;
+            font-size: 11px;
+            border-radius: 5px;
+            margin-top: 4px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .btn-restore {
+            background: #0284c7;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+        .btn-gray {
+            background: #64748b;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        .msg-box {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #16a34a;
+            min-height: 18px;
+        }
+        .msg-error {
+            color: #dc2626;
+        }
+        .customer-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .past-item {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .cust-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 8px;
+        }
+        .cust-name {
+            font-size: 17px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .cust-phone {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .cust-summary {
+            text-align: right;
+            font-size: 13px;
+            line-height: 1.35;
+        }
+        .total-milk {
+            color: #0284c7;
+            font-weight: bold;
+        }
+        .total-money {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .month-filter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            padding: 15px 0;
+        }
+        .cust-feedback {
+            font-size: 12px;
+            color: #16a34a;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+        .type-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+        .tag-cow {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .tag-buffalo {
+            background: #e0f2fe;
+            color: #075985;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 1000;
+        }
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 12px;
+            padding: 16px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .confirm-box {
+            max-width: 360px;
+            text-align: center;
+        }
+        .confirm-box p {
+            font-size: 14px;
+            color: #334155;
+            margin: 10px 0 14px 0;
+            line-height: 1.5;
+        }
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .modal-header h3 {
+            font-size: 17px;
+            color: #0f172a;
+        }
+        .modal-body {
+            overflow-y: auto;
+            flex: 1;
+        }
+        .entry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            padding: 8px 4px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .modal-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .breakdown {
+            width: 100%;
+            font-size: 12px;
+            color: #475569;
+            font-weight: 500;
+        }
+        .past-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 3px;
+        }
+        .key-display {
+            background: #f1f5f9;
+            border: 1px dashed #64748b;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f172a;
+            word-break: break-all;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* In-Screen Bill Image Preview Styles */
+        #billPreviewArea {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px;
+            color: #1e293b;
+        }
+        .bill-title-box {
+            text-align: center;
+            border-bottom: 2px dashed #0284c7;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .bill-title-box h3 {
+            color: #0284c7;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+        .bill-meta-grid {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .bill-table th, .bill-table td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 4px;
+            text-align: center;
+        }
+        .bill-table th {
+            background: #0284c7;
+            color: white;
+        }
+        .bill-total-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: right;
+        }
+        .pdf-status-text {
+            text-align: center;
+            font-size: 12px;
+            color: #475569;
+            margin-top: 6px;
+            min-height: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🥛 Dairy Booth Hisaab</h1>
+        <div class="rate-badges">
+            <span class="badge" id="cowRateBadge">Cow: ₹50 / L</span>
+            <span class="badge" id="buffaloRateBadge">Buffalo: ₹60 / L</span>
+        </div>
+        <div class="status-row">
+            <div class="sync-status" id="syncStatus">🟡 Ready (Offline Mode)</div>
+            <button type="button" class="btn-recovery-top" id="openRecoveryBtn">🔑 Recovery Key</button>
+        </div>
+    </div>
+
+    <!-- 1. Milk Rate Setting -->
+    <div class="card">
+        <h2>1. Milk Rate Set Karein (₹ / Litre)</h2>
+        <div class="row">
+            <div class="field-group">
+                <label for="cowRateInput">Cow Milk Rate (₹)</label>
+                <input type="number" id="cowRateInput" placeholder="Jaise: 50" min="1" step="0.5">
+            </div>
+            <div class="field-group">
+                <label for="buffaloRateInput">Buffalo Milk Rate (₹)</label>
+                <input type="number" id="buffaloRateInput" placeholder="Jaise: 60" min="1" step="0.5">
+            </div>
+            <button type="button" id="saveRateBtn" class="btn-green" style="height:41px;">Save Rates</button>
+        </div>
+        <div id="rateMsg" class="msg-box"></div>
+    </div>
+
+    <!-- 2. Add Customer -->
+    <div class="card">
+        <h2>2. Naya Customer Add Karein</h2>
+        <div class="row">
+            <input type="text" id="customerNameInput" class="flex-1" placeholder="Customer ka naam likhein">
+            <input type="tel" id="customerPhoneInput" class="flex-1" placeholder="WhatsApp No. (optional)">
+            <button type="button" id="addCustomerBtn">+ Add Customer</button>
+        </div>
+        <div id="custMsg" class="msg-box"></div>
+    </div>
+
+    <!-- 3. Month Filter & Customers List -->
+    <div class="card">
+        <div class="month-filter">
+            <h2 style="margin:0;">3. Customers & Daily Hisaab</h2>
+            <input type="month" id="monthPicker">
+        </div>
+        <div id="customersContainer"></div>
+    </div>
+
+    <!-- 4. Past Customers (Restore / Permanent Delete Area) -->
+    <div class="card" id="pastCustomersCard" style="display:none;">
+        <div class="past-header">
+            <h2 style="color:#b45309; margin:0;">4. Past Customers</h2>
+            <button type="button" class="btn-red-dark" id="clearAllPastBtn">Clear All</button>
+        </div>
+        <p style="font-size:12px; color:#64748b; margin-bottom:10px;">Wapas laane ke liye <strong>Restore</strong> ya hamesha ke liye hatane ke liye <strong>✕</strong> dabayein.</p>
+        <div id="pastCustomersContainer"></div>
+    </div>
+</div>
+
+<!-- History Popup Modal -->
+<div class="modal-overlay" id="historyModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">Customer History</h3>
+            <button type="button" class="btn-red" id="closeModalBtn">Close ✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+    </div>
+</div>
+
+<!-- In-Screen Bill Image Preview & Share Modal -->
+<div class="modal-overlay" id="billPreviewModal" style="z-index: 1100;">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>🖼️ Bill Image Preview</h3>
+            <button type="button" class="btn-red" id="closeBillPreviewBtn">Close ✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="billPreviewArea"></div>
+            <div id="longPressImgBox" style="display:none; text-align:center; margin-top:12px; padding-top:10px; border-top:2px dashed #0284c7;">
+                <p style="font-size:12px; color:#0284c7; font-weight:700; margin-bottom:6px;">
+                    👇 Is photo par 2 second ungli daba kar rakhein (Long-Press) → Save / Share karein:
+                </p>
+                <img id="generatedBillImg" alt="Milk Bill Image" style="width:100%; border:1px solid #cbd5e1; border-radius:8px;" />
+            </div>
+        </div>
+        <div class="modal-actions" style="margin-top:12px;">
+            <button type="button" class="btn-whatsapp" id="shareImgDirectBtn">📤 Share Bill Image</button>
+            <button type="button" class="btn-restore" id="downloadImgBtn" style="flex:1; font-size:13px; padding:8px 12px;">💾 Photo Banayein / Save</button>
+        </div>
+        <div class="modal-actions" style="margin-top:6px;">
+            <button type="button" id="openChromeBtn" style="width:100%; font-size:13px; padding:8px 12px; background:#0f172a; border-radius:6px;">🌐 Chrome mein Kholein (Direct Share ke liye)</button>
+        </div>
+        <div id="pdfStatusText" class="pdf-status-text"></div>
+    </div>
+</div>
+
+<!-- Universal Confirm Popup Modal -->
+<div class="modal-overlay" id="confirmDeleteModal">
+    <div class="modal-box confirm-box">
+        <h3 id="confirmDeleteTitle" style="color:#dc2626; font-size:18px;">⚠️ Confirm Karein</h3>
+        <p id="confirmDeleteText">Kya aap is customer ko hatana chahte hain?</p>
+        <div class="confirm-actions">
+            <button type="button" class="btn-gray" id="confirmNoBtn">No (Rehne dein)</button>
+            <button type="button" class="btn-red" id="confirmYesBtn" style="padding:8px 16px; font-size:14px;">Yes, Hatayein</button>
+        </div>
+    </div>
+</div>
+
+<!-- Recovery Key Popup Modal -->
+<div class="modal-overlay" id="recoveryModal">
+    <div class="modal-box confirm-box">
+        <div class="modal-header">
+            <h3>🔑 Backup & Recovery Key</h3>
+            <button type="button" class="btn-red" id="closeRecoveryBtn">Close ✕</button>
+        </div>
+        <p>Ye is mobile ki <strong>private key</strong> hai. Isse copy karke WhatsApp par khud ko bhej dein. App uninstall hone par ise daalte hi saara data wapas aa jayega.</p>
+        <div class="key-display" id="currentKeyDisplay"></div>
+        <button type="button" class="btn-green" id="copyKeyBtn" style="width:100%; margin-bottom:14px;">📋 Copy My Key</button>
+
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin-bottom:12px;">
+        <p style="margin:0 0 8px 0; font-weight:600;">Purana data recover karein:</p>
+        <input type="text" id="restoreKeyInput" placeholder="Purani Recovery Key paste karein" style="width:100%; margin-bottom:8px; text-align:center;">
+        <button type="button" id="applyRestoreKeyBtn" style="width:100%;">↺ Recover Data</button>
+        <div id="recoveryMsg" class="msg-box"></div>
+    </div>
+</div>
+
+<!-- Firebase Compat SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<!-- html2canvas for Bill Image Generation & Sharing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+    const firebaseConfig = {
+        databaseURL: "https://milk-dairy-e15e0-default-rtdb.firebaseio.com"
+    };
+
+    const DEVICE_KEY_STORAGE = 'dairy_private_device_id';
+    const LOCAL_DATA_KEY = 'dairy_local_data_v1';
+
+    function safeGetStorage(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function getPrivateDeviceId() {
+        let id = safeGetStorage(DEVICE_KEY_STORAGE);
+        if (!id) {
+            id = 'dev_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+            safeSetStorage(DEVICE_KEY_STORAGE, id);
+        }
+        return id;
+    }
+
+    let deviceId = getPrivateDeviceId();
+    let dbRef = null;
+
+    let localCache = null;
+    try {
+        localCache = JSON.parse(safeGetStorage(LOCAL_DATA_KEY) || 'null');
+    } catch (e) {
+        localCache = null;
+    }
+
+    let cowRate = (localCache && parseFloat(localCache.cowRate)) || 50;
+    let buffaloRate = (localCache && parseFloat(localCache.buffaloRate)) || 60;
+    let customers = (localCache && Array.isArray(localCache.customers)) ? localCache.customers : [];
+    let pastCustomers = (localCache && Array.isArray(localCache.pastCustomers)) ? localCache.pastCustomers : [];
+
+    let pendingAction = null;
+    let pendingCustId = null;
+    let activeBillData = null;
+
+    const now = new Date();
+    const currentMonthStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    const todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+    const syncStatus = document.getElementById('syncStatus');
+    const monthPicker = document.getElementById('monthPicker');
+    const cowRateInput = document.getElementById('cowRateInput');
+    const buffaloRateInput = document.getElementById('buffaloRateInput');
+    const customerNameInput = document.getElementById('customerNameInput');
+    const customerPhoneInput = document.getElementById('customerPhoneInput');
+    const rateMsg = document.getElementById('rateMsg');
+    const custMsg = document.getElementById('custMsg');
+    const container = document.getElementById('customersContainer');
+    const pastCustomersCard = document.getElementById('pastCustomersCard');
+    const pastCustomersContainer = document.getElementById('pastCustomersContainer');
+
+    const historyModal = document.getElementById('historyModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalFooter = document.getElementById('modalFooter');
+
+    const billPreviewModal = document.getElementById('billPreviewModal');
+    const billPreviewArea = document.getElementById('billPreviewArea');
+    const longPressImgBox = document.getElementById('longPressImgBox');
+    const generatedBillImg = document.getElementById('generatedBillImg');
+    const pdfStatusText = document.getElementById('pdfStatusText');
+
+    const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+    const confirmDeleteTitle = document.getElementById('confirmDeleteTitle');
+    const confirmDeleteText = document.getElementById('confirmDeleteText');
+
+    const recoveryModal = document.getElementById('recoveryModal');
+    const currentKeyDisplay = document.getElementById('currentKeyDisplay');
+    const restoreKeyInput = document.getElementById('restoreKeyInput');
+    const recoveryMsg = document.getElementById('recoveryMsg');
+
+    monthPicker.value = currentMonthStr;
+    cowRateInput.value = cowRate;
+    buffaloRateInput.value = buffaloRate;
+
+    updateRateDisplay();
+    renderCustomers();
+    renderPastCustomers();
+
+    function connectToDevice(id) {
+        deviceId = id;
+        if (typeof firebase === 'undefined' || !firebase.database) {
+            syncStatus.innerText = "🟡 Offline Mode (Local Save ON)";
+            return;
+        }
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            if (dbRef) {
+                dbRef.off();
+            }
+            dbRef = firebase.database().ref('dairy_devices/' + deviceId);
+            syncStatus.innerText = "⏳ Cloud connecting...";
+
+            dbRef.on('value', function (snapshot) {
+                const data = snapshot.val();
+                if (data) {
+                    cowRate = parseFloat(data.cowRate) || cowRate;
+                    buffaloRate = parseFloat(data.buffaloRate) || buffaloRate;
+                    cowRateInput.value = cowRate;
+                    buffaloRateInput.value = buffaloRate;
+
+                    if (Array.isArray(data.customers)) {
+                        customers = data.customers.map(function (c) {
+                            return {
+                                id: c.id,
+                                name: c.name,
+                                phone: c.phone || '',
+                                entries: Array.isArray(c.entries) ? c.entries : []
+                            };
+                        });
+                    } else {
+                        customers = [];
+                    }
+
+                    if (Array.isArray(data.pastCustomers)) {
+                        pastCustomers = data.pastCustomers.map(function (c) {
+                            return {
+                                id: c.id,
+                                name: c.name,
+                                phone: c.phone || '',
+                                deletedAt: c.deletedAt || '',
+                                entries: Array.isArray(c.entries) ? c.entries : []
+                            };
+                        });
+                    } else {
+                        pastCustomers = [];
+                    }
+
+                    saveLocalOnly();
+                    updateRateDisplay();
+                    renderCustomers();
+                    renderPastCustomers();
+                }
+                syncStatus.innerText = "🟢 Cloud Synced";
+            }, function () {
+                syncStatus.innerText = "🟡 Local Mode (Cloud Rules check karein)";
+            });
+        } catch (e) {
+            syncStatus.innerText = "🟡 Offline Mode (Local Save ON)";
+        }
+    }
+
+    connectToDevice(deviceId);
+
+    function saveLocalOnly() {
+        safeSetStorage(LOCAL_DATA_KEY, JSON.stringify({
+            cowRate: cowRate,
+            buffaloRate: buffaloRate,
+            customers: customers,
+            pastCustomers: pastCustomers
+        }));
+    }
+
+    function saveAll() {
+        saveLocalOnly();
+        if (dbRef) {
+            dbRef.set({
+                cowRate: cowRate,
+                buffaloRate: buffaloRate,
+                customers: customers,
+                pastCustomers: pastCustomers
+            }).then(function () {
+                syncStatus.innerText = "🟢 Saved to Cloud";
+            }).catch(function () {
+                syncStatus.innerText = "🟡 Saved Locally";
+            });
+        }
+    }
+
+    function showMsg(el, text, isError) {
+        el.innerText = text;
+        el.className = isError ? 'msg-box msg-error' : 'msg-box';
+        setTimeout(function () { el.innerText = ''; }, 3000);
+    }
+
+    function updateRateDisplay() {
+        document.getElementById('cowRateBadge').innerText = 'Cow: ₹' + cowRate + ' / L';
+        document.getElementById('buffaloRateBadge').innerText = 'Buffalo: ₹' + buffaloRate + ' / L';
+    }
+
+    // Recovery Modal Events
+    document.getElementById('openRecoveryBtn').addEventListener('click', function () {
+        currentKeyDisplay.innerText = deviceId;
+        restoreKeyInput.value = '';
+        recoveryMsg.innerText = '';
+        recoveryModal.style.display = 'flex';
+    });
+
+    document.getElementById('closeRecoveryBtn').addEventListener('click', function () {
+        recoveryModal.style.display = 'none';
+    });
+
+    recoveryModal.addEventListener('click', function (e) {
+        if (e.target === recoveryModal) recoveryModal.style.display = 'none';
+    });
+
+    document.getElementById('copyKeyBtn').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(deviceId).then(function () {
+                showMsg(recoveryMsg, '✓ Recovery Key copy ho gayi!', false);
+            });
+        } else {
+            const temp = document.createElement('input');
+            temp.value = deviceId;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showMsg(recoveryMsg, '✓ Recovery Key copy ho gayi!', false);
+        }
+    });
+
+    document.getElementById('applyRestoreKeyBtn').addEventListener('click', function () {
+        const raw = restoreKeyInput.value.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+        if (!raw || raw.length < 5) {
+            showMsg(recoveryMsg, 'Sahi Recovery Key daalein!', true);
+            return;
+        }
+        safeSetStorage(DEVICE_KEY_STORAGE, raw);
+        connectToDevice(raw);
+        currentKeyDisplay.innerText = raw;
+        showMsg(recoveryMsg, '✓ Key updated! Data sync ho raha hai...', false);
+        setTimeout(function () { recoveryModal.style.display = 'none'; }, 1200);
+    });
+
+    // Save Rate
+    document.getElementById('saveRateBtn').addEventListener('click', function () {
+        const cVal = parseFloat(cowRateInput.value);
+        const bVal = parseFloat(buffaloRateInput.value);
+        if (!cVal || cVal <= 0 || !bVal || bVal <= 0) {
+            showMsg(rateMsg, 'Cow aur Buffalo dono ka sahi rate daalein!', true);
+            return;
+        }
+        cowRate = cVal;
+        buffaloRate = bVal;
+        updateRateDisplay();
+        saveAll();
+        renderCustomers();
+        showMsg(rateMsg, '✓ Rates save ho gaye!', false);
+    });
+
+    // Add Customer
+    document.getElementById('addCustomerBtn').addEventListener('click', function () {
+        const name = customerNameInput.value.trim();
+        const phone = customerPhoneInput.value.replace(/\D/g, '').slice(-10);
+        if (!name) {
+            showMsg(custMsg, 'Pehle customer ka naam likhein!', true);
+            return;
+        }
+        customers.push({
+            id: String(Date.now()),
+            name: name,
+            phone: phone,
+            entries: []
+        });
+        customerNameInput.value = '';
+        customerPhoneInput.value = '';
+        saveAll();
+        renderCustomers();
+        showMsg(custMsg, '✓ ' + name + ' add ho gaya!', false);
+    });
+
+    monthPicker.addEventListener('change', renderCustomers);
+
+    document.getElementById('closeModalBtn').addEventListener('click', function () {
+        historyModal.style.display = 'none';
+    });
+
+    historyModal.addEventListener('click', function (e) {
+        if (e.target === historyModal) historyModal.style.display = 'none';
+    });
+
+    // Bill Image Preview Modal Events
+    document.getElementById('closeBillPreviewBtn').addEventListener('click', function () {
+        billPreviewModal.style.display = 'none';
+    });
+
+    billPreviewModal.addEventListener('click', function (e) {
+        if (e.target === billPreviewModal) billPreviewModal.style.display = 'none';
+    });
+
+    // Open in Chrome directly from WebIntoApp
+    document.getElementById('openChromeBtn').addEventListener('click', function () {
+        window.open('intent://rahulvatsa400.github.io/milk/#Intent;scheme=https;package=com.android.chrome;end', '_blank');
+    });
+
+    // Helper: Generate HD PNG Image from Bill Preview
+    async function generateBillImageBlob() {
+        const canvas = await html2canvas(billPreviewArea, {
+            scale: 2.5,
+            useCORS: true,
+            backgroundColor: '#ffffff'
+        });
+        return new Promise(function (resolve) {
+            canvas.toBlob(function (blob) {
+                resolve({ blob: blob, dataUrl: canvas.toDataURL('image/png') });
+            }, 'image/png', 1.0);
+        });
+    }
+
+    // 1. Share Bill Image Directly to WhatsApp / Apps (falls back to Long-Press image inside app)
+    document.getElementById('shareImgDirectBtn').addEventListener('click', async function () {
+        if (!activeBillData) return;
+        pdfStatusText.innerText = "Bill Image ban rahi hai, 2 second rukein...";
+
+        const safeName = activeBillData.cust.name.replace(/[^a-zA-Z0-9]/g, '_');
+        const fileName = safeName + "_" + activeBillData.selectedMonth + "_Milk_Bill.png";
+
+        try {
+            const imgData = await generateBillImageBlob();
+            const imgFile = new File([imgData.blob], fileName, { type: 'image/png' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [imgFile] })) {
+                pdfStatusText.innerText = "";
+                await navigator.share({
+                    title: "Milk Bill - " + activeBillData.cust.name,
+                    files: [imgFile]
+                });
+                return;
+            }
+
+            // Fallback for WebIntoApp: Show real <img> for Long-Press Save / Share
+            generatedBillImg.src = imgData.dataUrl;
+            longPressImgBox.style.display = 'block';
+            longPressImgBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            pdfStatusText.innerText = "✓ Photo ready! Neeche photo par 2 second ungli daba kar (Long-Press) Share/Save karein.";
+        } catch (err) {
+            if (err.name !== 'AbortError') {
+                pdfStatusText.innerText = "Share block hai — 'Photo Banayein / Save' ya 'Chrome mein Kholein' dabayein.";
+            } else {
+                pdfStatusText.innerText = "";
+            }
+        }
+    });
+
+    // 2. Photo Banayein / Save Button (Renders real <img> for Long-Press in WebIntoApp)
+    document.getElementById('downloadImgBtn').addEventListener('click', async function () {
+        if (!activeBillData) return;
+        pdfStatusText.innerText = "Photo ban rahi hai...";
+        try {
+            const imgData = await generateBillImageBlob();
+            generatedBillImg.src = imgData.dataUrl;
+            longPressImgBox.style.display = 'block';
+            longPressImgBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            pdfStatusText.innerText = "✓ Photo ready! Is par 2 second ungli daba kar rakhein (Long-Press → Save/Share).";
+        } catch (err) {
+            pdfStatusText.innerText = "Error: " + err.message;
+        }
+    });
+
+    // Clear All Past Customers button
+    document.getElementById('clearAllPastBtn').addEventListener('click', function () {
+        if (pastCustomers.length === 0) return;
+        pendingAction = 'clear_all_past';
+        pendingCustId = null;
+        confirmDeleteTitle.innerText = '🗑️ Sabhi Past Customers Hatayein?';
+        confirmDeleteText.innerText = 'Kya aap neeche ke sabhi Past Customers ko hamesha ke liye delete karna chahte hain? Ye wapas nahi aayenge.';
+        confirmDeleteModal.style.display = 'flex';
+    });
+
+    // Confirm modal actions
+    document.getElementById('confirmNoBtn').addEventListener('click', function () {
+        pendingAction = null;
+        pendingCustId = null;
+        confirmDeleteModal.style.display = 'none';
+    });
+
+    confirmDeleteModal.addEventListener('click', function (e) {
+        if (e.target === confirmDeleteModal) {
+            pendingAction = null;
+            pendingCustId = null;
+            confirmDeleteModal.style.display = 'none';
+        }
+    });
+
+    document.getElementById('confirmYesBtn').addEventListener('click', function () {
+        if (pendingAction === 'soft_delete' && pendingCustId) {
+            const custIndex = customers.findIndex(function (c) { return c.id === pendingCustId; });
+            if (custIndex !== -1) {
+                const removedCust = customers.splice(custIndex, 1)[0];
+                removedCust.deletedAt = todayStr;
+                pastCustomers.unshift(removedCust);
+                saveAll();
+                renderCustomers();
+                renderPastCustomers();
+            }
+        } else if (pendingAction === 'perm_delete' && pendingCustId) {
+            pastCustomers = pastCustomers.filter(function (c) { return c.id !== pendingCustId; });
+            saveAll();
+            renderPastCustomers();
+        } else if (pendingAction === 'clear_all_past') {
+            pastCustomers = [];
+            saveAll();
+            renderPastCustomers();
+        }
+        pendingAction = null;
+        pendingCustId = null;
+        confirmDeleteModal.style.display = 'none';
+    });
+
+    function getDayName(dateStr) {
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const parts = dateStr.split('-');
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return days[d.getDay()];
+    }
+
+    function sendWhatsAppBill(cust, selectedMonth, monthEntries, cowQty, buffaloQty, totalQty, totalAmount) {
+        let msg = "Namaste " + cust.name + " ji,\n";
+        msg += "Aapka *" + selectedMonth + "* ka doodh (Dairy Booth) ka hisaab:\n\n";
+        msg += "• Cow Milk: " + cowQty.toFixed(2) + " L\n";
+        msg += "• Buffalo Milk: " + buffaloQty.toFixed(2) + " L\n";
+        msg += "• Total Milk: " + totalQty.toFixed(2) + " L\n";
+        msg += "• *Total Payment: ₹" + totalAmount.toFixed(2) + "*\n\n";
+
+        if (monthEntries.length > 0) {
+            msg += "Date-wise Details:\n";
+            const sorted = monthEntries.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+            sorted.forEach(function (e) {
+                msg += "- " + e.date + " (" + (e.type || 'Cow') + "): " + e.qty + " L = Rs." + e.amount.toFixed(2) + "\n";
+            });
+            msg += "\n";
+        }
+        msg += "Kripya payment jaldi bhej dein. Dhanyawad!";
+
+        const encoded = encodeURIComponent(msg);
+        const cleanPhone = (cust.phone || '').replace(/\D/g, '').slice(-10);
+        const url = cleanPhone.length === 10
+            ? "https://wa.me/91" + cleanPhone + "?text=" + encoded
+            : "https://wa.me/?text=" + encoded;
+
+        window.open(url, '_blank');
+    }
+
+    function openBillPreview(cust, selectedMonth, monthEntries, cowQty, buffaloQty, totalQty, totalAmount) {
+        activeBillData = { cust, selectedMonth, monthEntries, cowQty, buffaloQty, totalQty, totalAmount };
+
+        const sorted = monthEntries.slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+        const rowsHtml = sorted.length > 0
+            ? sorted.map(function (e) {
+                return '<tr>' +
+                    '<td>' + e.date + '</td>' +
+                    '<td>' + e.day.slice(0, 3) + '</td>' +
+                    '<td>' + (e.type || 'Cow') + '</td>' +
+                    '<td>' + e.qty.toFixed(2) + ' L</td>' +
+                    '<td>₹' + e.rate + '</td>' +
+                    '<td>₹' + e.amount.toFixed(2) + '</td>' +
+                    '</tr>';
+            }).join('')
+            : '<tr><td colspan="6">Koi entry nahi hai</td></tr>';
+
+        billPreviewArea.innerHTML =
+            '<div class="bill-title-box">' +
+                '<h3>🥛 Dairy Booth - Milk Bill</h3>' +
+                '<div style="font-size:11px; color:#64748b;">Date: ' + todayStr + '</div>' +
+            '</div>' +
+            '<div class="bill-meta-grid">' +
+                '<div><strong>Customer:</strong> ' + cust.name + (cust.phone ? '<br><strong>Phone:</strong> ' + cust.phone : '') + '</div>' +
+                '<div style="text-align:right;"><strong>Month:</strong> ' + selectedMonth + '</div>' +
+            '</div>' +
+            '<table class="bill-table">' +
+                '<thead><tr><th>Date</th><th>Day</th><th>Type</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+            '<div class="bill-total-box">' +
+                '<div>Cow: ' + cowQty.toFixed(2) + ' L &nbsp;|&nbsp; Buffalo: ' + buffaloQty.toFixed(2) + ' L</div>' +
+                '<div style="color:#0284c7; font-weight:700;">Total Milk: ' + totalQty.toFixed(2) + ' L</div>' +
+                '<div style="color:#16a34a; font-weight:700; font-size:15px;">Total Bill: ₹' + totalAmount.toFixed(2) + '</div>' +
+            '</div>';
+
+        longPressImgBox.style.display = 'none';
+        generatedBillImg.src = '';
+        pdfStatusText.innerText = "";
+        billPreviewModal.style.display = 'flex';
+    }
+
+    function openHistoryModal(cid) {
+        const cust = customers.find(function (c) { return c.id === cid; }) ||
+                     pastCustomers.find(function (c) { return c.id === cid; });
+        if (!cust) return;
+
+        const isPast = pastCustomers.some(function (c) { return c.id === cid; });
+        const selectedMonth = monthPicker.value;
+        const monthEntries = cust.entries.filter(function (e) { return e.month === selectedMonth; });
+
+        let cowQty = 0, buffaloQty = 0, totalQty = 0, totalAmount = 0;
+        monthEntries.forEach(function (e) {
+            if ((e.type || 'Cow') === 'Buffalo') buffaloQty += e.qty;
+            else cowQty += e.qty;
+            totalQty += e.qty;
+            totalAmount += e.amount;
+        });
+
+        modalTitle.innerText = cust.name + (isPast ? ' (Past)' : '') + ' - History (' + selectedMonth + ')';
+
+        if (monthEntries.length === 0) {
+            modalBody.innerHTML = '<div class="empty-msg">Is mahine koi history save nahi hai.</div>';
+        } else {
+            modalBody.innerHTML = monthEntries.map(function (e) {
+                const type = e.type || 'Cow';
+                const tagClass = type === 'Buffalo' ? 'tag-buffalo' : 'tag-cow';
+                return '<div class="entry-row">' +
+                    '<span><strong>' + e.date + '</strong> <span class="type-tag ' + tagClass + '">' + type + '</span><br><small style="color:#64748b;">' + e.day + '</small></span>' +
+                    '<span style="text-align:right;">' + e.qty + ' L × ₹' + e.rate + '<br><strong>₹' + e.amount.toFixed(2) + '</strong></span>' +
+                    (isPast ? '' : '<button type="button" class="btn-red del-entry-btn" data-cid="' + cust.id + '" data-eid="' + e.id + '">Delete</button>') +
+                    '</div>';
+            }).join('');
+
+            if (!isPast) {
+                modalBody.querySelectorAll('.del-entry-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const entryCid = this.getAttribute('data-cid');
+                        const eid = this.getAttribute('data-eid');
+                        const targetCust = customers.find(function (c) { return c.id === entryCid; });
+                        if (!targetCust) return;
+                        targetCust.entries = targetCust.entries.filter(function (e) { return e.id !== eid; });
+                        saveAll();
+                        renderCustomers();
+                        openHistoryModal(entryCid);
+                    });
+                });
+            }
+        }
+
+        modalFooter.innerHTML =
+            '<div class="breakdown">Cow: ' + cowQty.toFixed(2) + ' L | Buffalo: ' + buffaloQty.toFixed(2) + ' L</div>' +
+            '<span style="color:#0284c7;">Total: ' + totalQty.toFixed(2) + ' L</span>' +
+            '<span style="color:#16a34a;">Bill: ₹' + totalAmount.toFixed(2) + '</span>' +
+            '<div class="modal-actions">' +
+                '<button type="button" class="btn-whatsapp" id="sendWaBtn">WhatsApp Bill</button>' +
+                '<button type="button" class="btn-pdf" id="downloadPdfBtn">Bill Image / Share</button>' +
+            '</div>';
+
+        document.getElementById('sendWaBtn').addEventListener('click', function () {
+            sendWhatsAppBill(cust, selectedMonth, monthEntries, cowQty, buffaloQty, totalQty, totalAmount);
+        });
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', function () {
+            openBillPreview(cust, selectedMonth, monthEntries, cowQty, buffaloQty, totalQty, totalAmount);
+        });
+
+        historyModal.style.display = 'flex';
+    }
+
+    function renderCustomers() {
+        const selectedMonth = monthPicker.value;
+
+        if (customers.length === 0) {
+            container.innerHTML = '<div class="empty-msg">Abhi koi customer add nahi hai. Upar se naam likh kar Add Customer dabayein.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+
+        customers.forEach(function (cust) {
+            const monthEntries = cust.entries.filter(function (e) { return e.month === selectedMonth; });
+            const totalQty = monthEntries.reduce(function (sum, e) { return sum + e.qty; }, 0);
+            const totalAmount = monthEntries.reduce(function (sum, e) { return sum + e.amount; }, 0);
+
+            const card = document.createElement('div');
+            card.className = 'customer-item';
+
+            card.innerHTML =
+                '<div class="cust-header">' +
+                    '<div>' +
+                        '<div class="cust-name">' + cust.name + '</div>' +
+                        (cust.phone ? '<div class="cust-phone">📞 ' + cust.phone + '</div>' : '') +
+                        '<button type="button" class="btn-red del-cust-btn" style="margin-top:6px;" data-cid="' + cust.id + '">Delete</button>' +
+                    '</div>' +
+                    '<div class="cust-summary">' +
+                        '<div>Milk: <span class="total-milk">' + totalQty.toFixed(2) + ' L</span></div>' +
+                        '<div>Total: <span class="total-money">₹' + totalAmount.toFixed(2) + '</span></div>' +
+                        '<button type="button" class="btn-history-sm open-history-btn" data-cid="' + cust.id + '">History (' + monthEntries.length + ')</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="row">' +
+                    '<input type="date" id="date-' + cust.id + '" value="' + todayStr + '" class="flex-1">' +
+                    '<select id="type-' + cust.id + '" class="flex-1">' +
+                        '<option value="Cow">Cow (₹' + cowRate + ')</option>' +
+                        '<option value="Buffalo">Buffalo (₹' + buffaloRate + ')</option>' +
+                    '</select>' +
+                    '<input type="number" id="qty-' + cust.id + '" placeholder="Litre (1.5)" step="0.25" min="0.25" class="flex-1">' +
+                    '<button type="button" class="btn-green add-milk-btn" data-cid="' + cust.id + '">Save Milk</button>' +
+                '</div>' +
+                '<div id="fb-' + cust.id + '" class="cust-feedback"></div>';
+
+            container.appendChild(card);
+        });
+
+        document.querySelectorAll('.open-history-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                openHistoryModal(this.getAttribute('data-cid'));
+            });
+        });
+
+        document.querySelectorAll('.del-cust-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cid = this.getAttribute('data-cid');
+                const cust = customers.find(function (c) { return c.id === cid; });
+                if (!cust) return;
+                pendingAction = 'soft_delete';
+                pendingCustId = cid;
+                confirmDeleteTitle.innerText = '⚠️ Customer Delete Confirm';
+                confirmDeleteText.innerText = 'Kya aap "' + cust.name + '" ko hatana chahte hain? Iska saara data neeche Past Customers mein safe rahega.';
+                confirmDeleteModal.style.display = 'flex';
+            });
+        });
+
+        document.querySelectorAll('.add-milk-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cid = this.getAttribute('data-cid');
+                const dateVal = document.getElementById('date-' + cid).value;
+                const typeVal = document.getElementById('type-' + cid).value;
+                const qtyInput = document.getElementById('qty-' + cid);
+                const qtyVal = parseFloat(qtyInput.value);
+
+                if (!dateVal || !qtyVal || qtyVal <= 0) {
+                    const fb = document.getElementById('fb-' + cid);
+                    fb.style.color = '#dc2626';
+                    fb.innerText = 'Sahi date aur litre daalein!';
+                    return;
+                }
+
+                const cust = customers.find(function (c) { return c.id === cid; });
+                if (!cust) return;
+
+                const appliedRate = typeVal === 'Buffalo' ? buffaloRate : cowRate;
+
+                cust.entries.push({
+                    id: String(Date.now()),
+                    date: dateVal,
+                    day: getDayName(dateVal),
+                    month: dateVal.slice(0, 7),
+                    type: typeVal,
+                    qty: qtyVal,
+                    rate: appliedRate,
+                    amount: qtyVal * appliedRate
+                });
+
+                cust.entries.sort(function (a, b) { return b.date.localeCompare(a.date); });
+                saveAll();
+                renderCustomers();
+
+                const newFb = document.getElementById('fb-' + cid);
+                if (newFb) {
+                    newFb.style.color = '#16a34a';
+                    newFb.innerText = '✓ ' + qtyVal + ' L ' + typeVal + ' (' + dateVal + ') History mein save ho gaya!';
+                    setTimeout(function () { newFb.innerText = ''; }, 3000);
+                }
+            });
+        });
+    }
+
+    function renderPastCustomers() {
+        if (pastCustomers.length === 0) {
+            pastCustomersCard.style.display = 'none';
+            return;
+        }
+
+        pastCustomersCard.style.display = 'block';
+        pastCustomersContainer.innerHTML = '';
+
+        pastCustomers.forEach(function (cust) {
+            const totalEntries = cust.entries.length;
+            const totalMoney = cust.entries.reduce(function (sum, e) { return sum + e.amount; }, 0);
+
+            const div = document.createElement('div');
+            div.className = 'past-item';
+            div.innerHTML =
+                '<div>' +
+                    '<div class="cust-name">' + cust.name + '</div>' +
+                    '<div class="past-meta">Entries: ' + totalEntries + ' | Total: ₹' + totalMoney.toFixed(2) + (cust.deletedAt ? ' | ' + cust.deletedAt : '') + '</div>' +
+                '</div>' +
+                '<div style="display:flex; gap:6px; align-items:center;">' +
+                    '<button type="button" class="btn-history-sm past-history-btn" style="margin-top:0; padding:6px 8px;" data-cid="' + cust.id + '">History</button>' +
+                    '<button type="button" class="btn-restore restore-cust-btn" data-cid="' + cust.id + '">Restore ↺</button>' +
+                    '<button type="button" class="btn-red-dark perm-del-cust-btn" title="Hamesha ke liye delete karein" data-cid="' + cust.id + '">✕</button>' +
+                '</div>';
+
+            pastCustomersContainer.appendChild(div);
+        });
+
+        pastCustomersContainer.querySelectorAll('.past-history-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                openHistoryModal(this.getAttribute('data-cid'));
+            });
+        });
+
+        pastCustomersContainer.querySelectorAll('.restore-cust-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cid = this.getAttribute('data-cid');
+                const idx = pastCustomers.findIndex(function (c) { return c.id === cid; });
+                if (idx !== -1) {
+                    const restored = pastCustomers.splice(idx, 1)[0];
+                    delete restored.deletedAt;
+                    customers.push(restored);
+                    saveAll();
+                    renderCustomers();
+                    renderPastCustomers();
+                }
+            });
+        });
+
+        pastCustomersContainer.querySelectorAll('.perm-del-cust-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const cid = this.getAttribute('data-cid');
+                const cust = pastCustomers.find(function (c) { return c.id === cid; });
+                if (!cust) return;
+                pendingAction = 'perm_delete';
+                pendingCustId = cid;
+                confirmDeleteTitle.innerText = '🗑️ Permanent Delete?';
+                confirmDeleteText.innerText = 'Kya aap "' + cust.name + '" ko hamesha ke liye hatana chahte hain? Iska data dobara wapas nahi aayega.';
+                confirmDeleteModal.style.display = 'flex';
+            });
+        });
+    }
+</script>
+
+</body>
+</html>
